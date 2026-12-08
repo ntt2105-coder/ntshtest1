@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>實習處 | 國立南投高級中學 National Nantou Senior High School</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts: Noto Sans TC 與 Noto Serif TC 營造學術權威感，Inter 處理英數字 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <!-- 引入 Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans TC"', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                    },
+                    colors: {
+                        academic: {
+                            950: '#091526',
+                            900: '#0F2544', // 國立投高學院深藍
+                            800: '#183661',
+                            700: '#224B85',
+                            100: '#EBF1F8',
+                            50:  '#F5F8FC',
+                        },
+                        gold: {
+                            600: '#B47B17',
+                            500: '#D49A2A', // 金手獎榮譽金
+                            100: '#FDF6E7',
+                        },
+                        tech: {
+                            600: '#0284C7',
+                            500: '#0EA5E9', // AI 新興科技青藍
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 細膩的學術網格背景紋理 */
+        .bg-academic-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        }
+        /* 隱藏滾動條但保留滾動功能 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-academic-900 selection:text-white">
+
+    <!-- 頂部國立學校識別列 (Top Institutional Bar) -->
+    <div class="bg-academic-950 text-slate-300 text-xs border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <a href="#main-content" class="hover:text-white focus:outline-none focus:underline">跳到主要內容</a>
+                <span class="text-slate-600">|</span>
+                <span class="hidden sm:inline tracking-wider">NATIONAL NANTOU SENIOR HIGH SCHOOL</span>
+                <span class="sm:hidden">國立南投高級中學</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="https://www.ntsh.ntct.edu.tw/" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i> 學校首頁
+                </a>
+                <span class="text-slate-600">|</span>
+                <button onclick="openModal('loginModal')" class="hover:text-gold-500 transition flex items-center gap-1 font-medium">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> 行政登入
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主導覽列 (Sticky Academic Navigation) -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- 校徽與處室名稱 -->
+                <a href="#" class="flex items-center gap-3.5 group">
+                    <div class="w-11 h-11 rounded-xl bg-academic-900 text-white flex items-center justify-center shadow-md group-hover:bg-academic-800 transition relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-academic-950 to-tech-600 opacity-40"></div>
+                        <span class="font-serif font-bold text-xl tracking-tighter relative z-10">投高</span>
+                    </div>
+                    <div>
+                        <div class="text-xs font-medium text-academic-700 tracking-widest">國立南投高級中學</div>
+                        <div class="text-xl sm:text-2xl font-serif font-bold text-academic-900 tracking-wide flex items-center gap-2">
+                            實習處
+                            <span class="hidden md:inline-block text-xs font-sans font-semibold px-2 py-0.5 rounded-full bg-academic-100 text-academic-800">Office of Practical Training</span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- 桌面版導覽選單 -->
+                <nav class="hidden lg:flex items-center space-x-1">
+                    <a href="#about" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-academic-900 hover:bg-slate-100 transition">處室沿革與願景</a>
+                    <a href="#departments" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-academic-900 hover:bg-slate-100 transition">七大職業類科</a>
+                    <a href="#honors" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-academic-900 hover:bg-slate-100 transition">競賽與升學金榜</a>
+                    <a href="#emerging-tech" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-academic-900 hover:bg-slate-100 transition flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-tech-500 animate-pulse"></span>
+                        AI新興科技與專案
+                    </a>
+                    <a href="#announcements" class="px-3.5 py-2 rounded-lg text-sm font-medium text-slate-700 hover:text-academic-900 hover:bg-slate-100 transition">公告與規章</a>
+                    <button onclick="openModal('menuModal')" class="ml-2 px-4 py-2 rounded-lg text-sm font-semibold bg-academic-900 text-white hover:bg-academic-800 transition flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="layout-grid" class="w-4 h-4"></i> 完整網站索引
+                    </button>
+                </nav>
+
+                <!-- 手機版選單按鈕 -->
+                <div class="flex items-center lg:hidden gap-2">
+                    <button onclick="openModal('menuModal')" class="p-2.5 rounded-lg bg-slate-100 text-academic-900 hover:bg-slate-200 transition" aria-label="開啟完整選單">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 榮譽快訊跑馬燈 (Academic Ticker Banner) -->
+    <div class="bg-academic-100 border-b border-academic-900/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3 overflow-hidden w-full">
+                <span class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold bg-gold-500 text-white shadow-sm">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i> 榮譽捷報
+                </span>
+                <div id="ticker-text" class="text-sm font-medium text-academic-900 truncate transition-opacity duration-300">
+                    ✨ 114學年全國技藝競賽大放異彩！南投高中勇奪 1 座金手獎、7 座優勝獎！
+                </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-1">
+                <button onclick="prevTicker()" class="p-1 rounded hover:bg-academic-900/10 text-academic-900" aria-label="上一則快訊">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button onclick="nextTicker()" class="p-1 rounded hover:bg-academic-900/10 text-academic-900" aria-label="下一則快訊">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 主視覺橫幅 (Hero Section) -->
+    <main id="main-content">
+        <section class="relative bg-academic-900 bg-academic-grid text-white overflow-hidden">
+            <!-- 裝飾性光暈 -->
+            <div class="absolute -top-24 -right-24 w-96 h-96 bg-tech-500/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- 左側主標語 -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs sm:text-sm font-medium text-gold-100 backdrop-blur-sm">
+                            <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                            五十年深耕技職教育・領航南投下一個十年
+                        </div>
+                        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight tracking-tight">
+                            AI 技職・投高領航<br>
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-500 via-amber-200 to-tech-500">
+                                培育具國際視野之跨域人才
+                            </span>
+                        </h1>
+                        <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                            自民國 63 年創立工業類科迄今，國立南投高中實習處整合七大職業類科與超過 40 所專業實習工場，秉持「一科一特色」與「AI 融入實作」，打造南投縣最具代表性的五星級技職教育典範。
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-3.5">
+                            <a href="#departments" class="px-6 py-3.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-semibold text-sm sm:text-base shadow-lg shadow-gold-500/20 transition flex items-center gap-2">
+                                探索七大職業類科 <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </a>
+                            <a href="#about" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-medium text-sm sm:text-base transition flex items-center gap-2">
+                                <i data-lucide="book-open" class="w-4 h-4"></i> 閱讀實習處簡介
+                            </a>
+                            <button onclick="openModal('tourModal')" class="px-5 py-3.5 rounded-xl bg-tech-600/30 hover:bg-tech-600/50 border border-tech-500/40 text-sky-200 font-medium text-sm sm:text-base transition flex items-center gap-2">
+                                <i data-lucide="glasses" class="w-4 h-4"></i> 720° VR 3D 校園導覽
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 右側關鍵學術數據儀表板 (Key Institutional Metrics) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
+                            <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                                <div>
+                                    <h2 class="text-lg font-bold text-white">辦學績效與核心指標</h2>
+                                    <p class="text-xs text-slate-300 mt-0.5">Institutional Excellence & Key Metrics</p>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
+                                    教育部職安衛績優學校
+                                </span>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-academic-950/60 p-4 rounded-xl border border-white/10">
+                                    <div class="text-2xl sm:text-3xl font-bold text-gold-500">71.84<span class="text-base font-normal">%</span></div>
+                                    <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">國立大專院校錄取率</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">升學成績勇冠南投縣</div>
+                                </div>
+                                <div class="bg-academic-950/60 p-4 rounded-xl border border-white/10">
+                                    <div class="text-2xl sm:text-3xl font-bold text-tech-500">~200<span class="text-base font-normal">人次</span></div>
+                                    <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">年度全國競賽獲獎</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">114學年1金手7優勝</div>
+                                </div>
+                                <div class="bg-academic-950/60 p-4 rounded-xl border border-white/10">
+                                    <div class="text-2xl sm:text-3xl font-bold text-white">40<span class="text-base font-normal">餘所</span></div>
+                                    <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">專業實習工場與場域</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">涵蓋AI智慧商店與FabLab</div>
+                                </div>
+                                <div class="bg-academic-950/60 p-4 rounded-xl border border-white/10">
+                                    <div class="text-2xl sm:text-3xl font-bold text-amber-300">7<span class="text-base font-normal">大類科</span></div>
+                                    <div class="text-xs sm:text-sm text-slate-200 font-medium mt-1">工、商、設計、語文群</div>
+                                    <div class="text-[11px] text-slate-400 mt-0.5">跨科跨域資源共用共享</div>
+                                </div>
+                            </div>
+
+                            <!-- 統一入學測驗狀態提示 -->
+                            <div class="bg-academic-950/80 rounded-xl p-4 border border-white/10 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div class="p-2 rounded-lg bg-tech-500/20 text-tech-400">
+                                        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">四技二專統一入學測驗</div>
+                                        <div class="text-sm font-semibold text-white">115學年度統測時程與升學輔導</div>
+                                    </div>
+                                </div>
+                                <a href="#honors" class="text-xs font-semibold text-gold-400 hover:text-gold-300 flex items-center gap-1">
+                                    查看金榜 <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 快捷資源導覽列 (Quick Academic Access) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+            <div class="bg-white rounded-2xl shadow-lg border border-slate-200/80 p-3 sm:p-4 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 sm:gap-3">
+                <a href="#departments" class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-academic-50 text-slate-700 hover:text-academic-900 transition group text-center">
+                    <div class="w-10 h-10 rounded-lg bg-academic-100 text-academic-900 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold">群科課程計畫書</span>
+                </a>
+                <a href="#honors" class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-gold-100/50 text-slate-700 hover:text-gold-600 transition group text-center">
+                    <div class="w-10 h-10 rounded-lg bg-gold-100 text-gold-600 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="trophy" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold">技藝競賽金手榜</span>
+                </a>
+                <a href="#emerging-tech" class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-sky-50 text-slate-700 hover:text-tech-600 transition group text-center">
+                    <div class="w-10 h-10 rounded-lg bg-sky-100 text-tech-600 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="bot" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold">新興科技遠距中心</span>
+                </a>
+                <a href="#announcements" onclick="filterDocs('safety')" class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 transition group text-center">
+                    <div class="w-10 h-10 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold">校園職業安全衛生</span>
+                </a>
+                <a href="#announcements" onclick="filterDocs('industry')" class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 transition group text-center">
+                    <div class="w-10 h-10 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="briefcase" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold">產學攜手與就業</span>
+                </a>
+                <a href="#announcements" onclick="filterDocs('forms')" class="flex flex-col items-center justify-center p-3 rounded-xl hover:bg-slate-100 text-slate-700 hover:text-academic-900 transition group text-center">
+                    <div class="w-10 h-10 rounded-lg bg-slate-200/70 text-slate-700 flex items-center justify-center mb-2 group-hover:scale-105 transition">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-xs sm:text-sm font-semibold">實習規章與表單</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 第一區塊：實習處簡介與歷史沿革 (About & Academic Evolution) -->
+        <section id="about" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <!-- 左側：學術願景與辦學理念 -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-tech-600">ABOUT THE OFFICE</span>
+                        <h2 class="text-2xl sm:text-4xl font-serif font-bold text-academic-900 mt-1">實習處簡介與教育願景</h2>
+                        <div class="w-16 h-1 bg-gold-500 rounded-full mt-4"></div>
+                    </div>
+
+                    <div class="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-4 text-base">
+                        <p>
+                            本校自<strong class="text-academic-900 font-semibold">民國 63 年</strong>成立工業類科迄今，迭經歷任前輩苦心經營，以機械科、機圖科、電工科、建築製圖科為磐石，配合歷年教育政策增建實習工場 40 餘所，擴充先進設備與軟體，引進優秀專業師資並積極加強本職進修改良教材教法，對教學品質提升與塑造培養國家工業人才助益甚大。
+                        </p>
+                        <p>
+                            至民國 91 年全面轉型成完全綜合高中，設立涵蓋工商業、設計與語文類計 12 個專門學程；並於 99 至 102 學年度陸續調整學制、恢復實習輔導處與就業輔導組編制，確立現今<strong class="text-academic-900 font-semibold">七大職業類科</strong>之完整架構。115 學年應用英語科更申請「AI 跨域英日語實驗班」，結合人工智慧應用與多語文學習，培育具國際視野之跨域專業人才。
+                        </p>
+                        <p>
+                            自 106 學年起，實習處全面推動<strong class="text-academic-900 font-semibold">「投高技職讚」、「一科一特色」、「會考成績減 C 增 A」、「優化活化實習場域」、「專業英文融入教學」</strong>等教育重點，並規劃「培英計畫」培育技職尖端人才。在堅實基礎上，我們以<strong class="text-tech-600 font-semibold">「AI 技職 投高領航」</strong>為核心發展方向，將人工智慧融入課程、實習場域與專題創新設計，打造具未來競爭力的智慧技職教育。
+                        </p>
+                    </div>
+
+                    <!-- 品牌核心主張卡片 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-lg bg-gold-100 text-gold-600 shrink-0">
+                                <i data-lucide="star" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-academic-900 text-sm">五星好評・投高技職讚</h3>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">推動群科協作與實習場域共用共享，深化技職品牌，吸引社區優秀學子就近入學。</p>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex items-start gap-3.5">
+                            <div class="p-2.5 rounded-lg bg-sky-100 text-tech-600 shrink-0">
+                                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-academic-900 text-sm">AI 技職・投高領航</h3>
+                                <p class="text-xs text-slate-500 mt-1 leading-relaxed">導入生成式 AI、物聯網與智慧製造實作，培育具備數位轉型力的新世代專才。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：建科沿革時間軸 (Chronological Milestones) -->
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-serif font-bold text-academic-900 flex items-center gap-2">
+                            <i data-lucide="history" class="w-5 h-5 text-gold-600"></i> 技職發展重要紀事
+                        </h3>
+                        <span class="text-xs text-slate-400">1974 — 2026</span>
+                    </div>
+
+                    <div class="relative border-l-2 border-academic-100 ml-3 space-y-6">
+                        <div class="relative pl-6">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-academic-900 border-4 border-white shadow"></span>
+                            <span class="text-xs font-bold text-academic-700 bg-academic-50 px-2 py-0.5 rounded">民國 63 年</span>
+                            <h4 class="text-sm font-bold text-slate-900 mt-1">奠定工業類科磐石</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">成立機械、機圖、電工、建築製圖科，陸續建置 40 餘所實習工場。</p>
+                        </div>
+
+                        <div class="relative pl-6">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-academic-700 border-4 border-white shadow"></span>
+                            <span class="text-xs font-bold text-academic-700 bg-academic-50 px-2 py-0.5 rounded">民國 91 年</span>
+                            <h4 class="text-sm font-bold text-slate-900 mt-1">轉型完全綜合高中</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">設立涵蓋工業、商業、設計及語文類共 12 個專門職業學程。</p>
+                        </div>
+
+                        <div class="relative pl-6">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-academic-700 border-4 border-white shadow"></span>
+                            <span class="text-xs font-bold text-academic-700 bg-academic-50 px-2 py-0.5 rounded">民國 99 – 102 學年度</span>
+                            <h4 class="text-sm font-bold text-slate-900 mt-1">恢復實習處編制與七大類科確立</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">增設電機、建築、電商、應外、電子、電腦機械製圖與美工科，完善行政支援體系。</p>
+                        </div>
+
+                        <div class="relative pl-6">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold-500 border-4 border-white shadow"></span>
+                            <span class="text-xs font-bold text-gold-600 bg-gold-100 px-2 py-0.5 rounded">民國 106 – 108 學年度</span>
+                            <h4 class="text-sm font-bold text-slate-900 mt-1">推動「投高技職讚」與培英計畫</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">恢復就業輔導組編制，應用外語科更名為應用英語科，深化專業英文與競賽培訓。</p>
+                        </div>
+
+                        <div class="relative pl-6">
+                            <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-tech-500 border-4 border-white shadow"></span>
+                            <span class="text-xs font-bold text-tech-600 bg-sky-50 px-2 py-0.5 rounded">民國 115 學年度・展望未來</span>
+                            <h4 class="text-sm font-bold text-slate-900 mt-1">AI 技職領航與跨域英日語實驗班</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">全面導入生成式 AI 與智慧場域實作，應用英語科申請設立 AI 跨域英日語實驗班。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第二區塊：投高技職七大職業類科 (Seven Vocational Departments) -->
+        <section id="departments" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-tech-600">ACADEMIC DEPARTMENTS</span>
+                        <h2 class="text-2xl sm:text-4xl font-serif font-bold text-academic-900 mt-1">投高技職七大職業類科</h2>
+                        <p class="text-slate-600 text-sm sm:text-base mt-2 max-w-2xl">
+                            涵蓋電機與電子群、機械群、土木與建築群、設計群、商業與管理群及外語群，落實「一科一特色」與跨領域實作。
+                        </p>
+                    </div>
+                    <!-- 群別篩選器 -->
+                    <div class="flex flex-wrap gap-2" id="dept-filters">
+                        <button onclick="filterDepts('all')" class="dept-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-academic-900 text-white transition">全部類科 (7)</button>
+                        <button onclick="filterDepts('engineering')" class="dept-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">工業技術群 (4)</button>
+                        <button onclick="filterDepts('design')" class="dept-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">藝術設計群 (1)</button>
+                        <button onclick="filterDepts('commerce')" class="dept-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">商管與外語群 (2)</button>
+                    </div>
+                </div>
+
+                <!-- 類科卡片網格 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="dept-grid">
+                    <!-- 1. 電機科 -->
+                    <div data-category="engineering" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">電機與電子群</span>
+                                <div class="w-10 h-10 rounded-xl bg-academic-900 text-white flex items-center justify-center group-hover:bg-tech-600 transition">
+                                    <i data-lucide="zap" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-academic-900">電機科</h3>
+                            <p class="text-xs font-medium text-slate-400 mt-0.5">Department of Electrical Engineering</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                培育智慧電網、工業配線、可程式控制 (PLC) 與機電整合專業人才，結合 AIoT 智慧居家與能源管理實務。
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">特色：機電整合・智慧控制</span>
+                            <button onclick="showDeptDetail('電機科', '培養具備工業控制、室內配線、可程式邏輯控制器(PLC)及智慧自動化系統實作能力之專業技術人才，輔導考取室內配線、工業配線等乙丙級技術士證照。')" class="font-semibold text-academic-900 hover:text-tech-600 flex items-center gap-1">
+                                課程規劃 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. 電子科 -->
+                    <div data-category="engineering" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-100 text-blue-800">電機與電子群</span>
+                                <div class="w-10 h-10 rounded-xl bg-academic-900 text-white flex items-center justify-center group-hover:bg-tech-600 transition">
+                                    <i data-lucide="microchip" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-academic-900">電子科</h3>
+                            <p class="text-xs font-medium text-slate-400 mt-0.5">Department of Electronic Engineering</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                專注於嵌入式微處理器系統、數位邏輯設計、AI 邊緣運算與半導體封測基礎，全國技能競賽常勝軍。
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">特色：嵌入式系統・AI物聯網</span>
+                            <button onclick="showDeptDetail('電子科', '結合微電腦控制、PCB電路設計、物聯網感測器與AI影像辨識技術，並與科技大學合作開設半導體封測產學專班。')" class="font-semibold text-academic-900 hover:text-tech-600 flex items-center gap-1">
+                                課程規劃 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. 電腦機械製圖科 -->
+                    <div data-category="engineering" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-slate-200 text-slate-800">機械群</span>
+                                <div class="w-10 h-10 rounded-xl bg-academic-900 text-white flex items-center justify-center group-hover:bg-tech-600 transition">
+                                    <i data-lucide="cog" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-academic-900">電腦機械製圖科</h3>
+                            <p class="text-xs font-medium text-slate-400 mt-0.5">Dept. of Computer-Aided Mechanical Drafting</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                結合 2D/3D 電腦輔助設計 (CAD/CAM)、3D 列印逆向工程與精密機械加工，打造智慧製造設計人才。
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">特色：3D數位建模・智慧製造</span>
+                            <button onclick="showDeptDetail('電腦機械製圖科', '以精密機械製圖為核心，導入SolidWorks、Inventor等3D參數化設計軟體、3D列印與CNC數控加工實務。')" class="font-semibold text-academic-900 hover:text-tech-600 flex items-center gap-1">
+                                課程規劃 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 4. 建築科 -->
+                    <div data-category="engineering" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-100 text-amber-800">土木與建築群</span>
+                                <div class="w-10 h-10 rounded-xl bg-academic-900 text-white flex items-center justify-center group-hover:bg-tech-600 transition">
+                                    <i data-lucide="compass" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-academic-900">建築科</h3>
+                            <p class="text-xs font-medium text-slate-400 mt-0.5">Department of Architecture</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                融合建築設計美學、BIM 建築資訊模型、工程測量與綠能永續建築實作，培育空間規劃與營建專才。
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">特色：BIM建築資訊・綠能空間</span>
+                            <button onclick="showDeptDetail('建築科', '涵蓋建築製圖、空間模型製作、數位測量與BIM建模技術，結合地方創生與綠能建築設計競賽。')" class="font-semibold text-academic-900 hover:text-tech-600 flex items-center gap-1">
+                                課程規劃 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 5. 美工科 -->
+                    <div data-category="design" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-100 text-rose-800">設計群</span>
+                                <div class="w-10 h-10 rounded-xl bg-academic-900 text-white flex items-center justify-center group-hover:bg-tech-600 transition">
+                                    <i data-lucide="palette" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-academic-900">美工科</h3>
+                            <p class="text-xs font-medium text-slate-400 mt-0.5">Department of Fine & Applied Arts</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                結合視覺傳達設計、工藝創作、數位繪圖與生成式 AI 輔助設計，培養具備文化底蘊與數位美學的設計師。
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">特色：視覺傳達・AI數位美學</span>
+                            <button onclick="showDeptDetail('美工科', '強調手繪基本功與數位媒體雙軌並重，包含平面設計、包裝設計、立體工藝與AI圖像生成應用。')" class="font-semibold text-academic-900 hover:text-tech-600 flex items-center gap-1">
+                                課程規劃 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 6. 電子商務科 -->
+                    <div data-category="commerce" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800">商業與管理群</span>
+                                <div class="w-10 h-10 rounded-xl bg-academic-900 text-white flex items-center justify-center group-hover:bg-tech-600 transition">
+                                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                </div>
+                            </div>
+                            <h3 class="text-xl font-serif font-bold text-academic-900">電子商務科</h3>
+                            <p class="text-xs font-medium text-slate-400 mt-0.5">Department of Electronic Commerce</p>
+                            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+                                建置全國指標性「新興科技無人智慧商店」與虛擬直播攝影棚，培育數位行銷、大數據分析與智慧商務專才。
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-slate-200/80 flex items-center justify-between text-xs">
+                            <span class="text-slate-500 font-medium">特色：無人智慧商店・直播行銷</span>
+                            <button onclick="showDeptDetail('電子商務科', '結合智慧零售場域、網路直播實務、Python商業大數據與跨境電商營運，打造新世代智慧商務人才。')" class="font-semibold text-academic-900 hover:text-tech-600 flex items-center gap-1">
+                                課程規劃 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 7. 應用英語科 -->
+                    <div data-category="commerce" class="dept-card group rounded-2xl border border-slate-200 bg-slate-50/50 hover:bg-white p-6 hover:shadow-xl hover:border-academic-700/30 transition duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-3">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div class="space-y-2 max-w-3xl">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-purple-100 text-purple-800">外語群</span>
+                                    <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-tech-500/15 text-tech-600">115學年申請「AI跨域英日語實驗班」</span>
+                                </div>
+                                <h3 class="text-xl font-serif font-bold text-academic-900">應用英語科 <span class="text-xs font-sans font-normal text-slate-400 ml-2">Department of Applied English</span></h3>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    強化商務英語溝通、國際禮儀與跨文化交流（如日本仙台第一高中深度對談），並於 115 學年推動「AI 跨域英日語實驗班」，結合人工智慧語言工具與雙外語訓練，培育國際商務與觀光導覽人才。
+                                </p>
+                            </div>
+                            <div class="shrink-0 flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 border-t lg:border-t-0 border-slate-200">
+                                <span class="text-xs text-slate-500 font-medium">特色：AI雙語跨域・國際交流</span>
+                                <button onclick="showDeptDetail('應用英語科', '結合商務英文、基礎日語、AI智慧翻譯與國際視訊交流課程，輔導考取多益(TOEIC)及商教學會英語能力測驗。')" class="px-4 py-2 rounded-xl bg-academic-900 text-white text-xs font-semibold hover:bg-academic-800 transition flex items-center gap-1.5">
+                                    查看實驗班與課程亮點 <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第三區塊：競賽榮譽與技職國立金榜 (Academic Honors & National University Admissions) -->
+        <section id="honors" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="text-xs font-bold tracking-widest uppercase text-gold-600">HONORS & ACHIEVEMENTS</span>
+                <h2 class="text-2xl sm:text-4xl font-serif font-bold text-academic-900 mt-1">全國技藝競賽榮譽與國立金榜</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-3">
+                    「讀投高・選技職・好好讀・有前途」—— 每年近 200 人次榮獲全國競賽獎項，四技二專國立大專院校錄取率高達 71.84%，穩居南投縣技職教育第一品牌。
+                </p>
+            </div>
+
+            <!-- 雙欄榮譽展示 -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- 左欄：全國工商業類科技藝競賽金手榜 (7 cols) -->
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-academic-900 text-white px-6 py-4 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="medal" class="w-5 h-5 text-gold-500"></i>
+                            <h3 class="font-serif font-bold text-lg">歷年全國工商業類科技藝競賽榮譽榜</h3>
+                        </div>
+                        <span class="text-xs text-slate-300">103 — 114 學年度</span>
+                    </div>
+
+                    <div class="divide-y divide-slate-100 max-h-[460px] overflow-y-auto">
+                        <!-- 114學年 -->
+                        <div class="p-5 hover:bg-gold-100/30 transition flex items-start justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded text-xs font-bold bg-gold-500 text-white">114 學年度</span>
+                                    <span class="text-xs font-semibold text-gold-600">最新捷報</span>
+                                </div>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">全國技藝競賽大放異彩！勇奪 1 座金手獎、7 座優勝獎</h4>
+                                <p class="text-xs text-slate-500 mt-1">展現跨域實作與精準工藝實力，創下多項職種優異成績。</p>
+                            </div>
+                            <span class="shrink-0 text-right font-serif font-bold text-gold-600 text-sm">1 金手<br>7 優勝</span>
+                        </div>
+
+                        <!-- 113學年 -->
+                        <div class="p-5 hover:bg-slate-50 transition flex items-start justify-between gap-4">
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-academic-100 text-academic-900">113 學年度</span>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">投高技職尚勇！全國工商業類科技藝競賽 1 金手 4 優勝</h4>
+                                <p class="text-xs text-slate-500 mt-1">穩定發揮實習工場培訓能量，持續蟬聯南投縣技職領先地位。</p>
+                            </div>
+                            <span class="shrink-0 text-right font-serif font-bold text-academic-900 text-sm">1 金手<br>4 優勝</span>
+                        </div>
+
+                        <!-- 112學年 -->
+                        <div class="p-5 hover:bg-slate-50 transition flex items-start justify-between gap-4">
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-academic-100 text-academic-900">112 學年度</span>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">五星好評投高技職！勇奪 3 座金手獎、2 座優勝獎</h4>
+                                <p class="text-xs text-slate-500 mt-1">工科與商科雙軌並進，多項職種名列全國前茅。</p>
+                            </div>
+                            <span class="shrink-0 text-right font-serif font-bold text-academic-900 text-sm">3 金手<br>2 優勝</span>
+                        </div>
+
+                        <!-- 111學年 -->
+                        <div class="p-5 hover:bg-slate-50 transition flex items-start justify-between gap-4">
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-academic-100 text-academic-900">111 學年度</span>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">技職首選南投高中！榮獲 2 面金手獎及 6 面優勝獎</h4>
+                                <p class="text-xs text-slate-500 mt-1">同年度李冠賢主任榮獲教育部「111年杏壇芬芳獎」肯定。</p>
+                            </div>
+                            <span class="shrink-0 text-right font-serif font-bold text-academic-900 text-sm">2 金手<br>6 優勝</span>
+                        </div>
+
+                        <!-- 110學年 -->
+                        <div class="p-5 hover:bg-slate-50 transition flex items-start justify-between gap-4">
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-academic-100 text-academic-900">110 學年度</span>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">全國工商業類科技藝競賽 2 面金手獎、5 面優勝獎</h4>
+                            </div>
+                            <span class="shrink-0 text-right font-serif font-bold text-academic-900 text-sm">2 金手<br>5 優勝</span>
+                        </div>
+
+                        <!-- 109學年 -->
+                        <div class="p-5 hover:bg-slate-50 transition flex items-start justify-between gap-4">
+                            <div>
+                                <span class="px-2 py-0.5 rounded text-xs font-bold bg-gold-100 text-gold-600">109 學年度・輝煌紀錄</span>
+                                <h4 class="font-bold text-slate-900 text-sm sm:text-base mt-1.5">榮獲 5 座金手獎（含 3 座全國第一名）及 2 座優勝</h4>
+                            </div>
+                            <span class="shrink-0 text-right font-serif font-bold text-gold-600 text-sm">5 金手<br>(3座全國第1)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右欄：技職國立大專院校金榜檔案庫 (5 cols) -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+                    <div>
+                        <div class="flex items-center gap-2.5 text-academic-900 mb-2">
+                            <i data-lucide="graduation-cap" class="w-6 h-6 text-gold-600"></i>
+                            <h3 class="font-serif font-bold text-xl">技職升學國立大學金榜</h3>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-6">
+                            透過繁星計畫、技優甄審、甄選入學與聯合登記分發，歷年錄取臺灣科技大學、臺北科技大學、雲林科技大學、高雄科技大學等頂尖國立學府比例屢創新高。
+                        </p>
+
+                        <!-- 年度榜單按鈕網格 -->
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="openAdmissionModal('115')" class="p-3.5 rounded-xl border border-gold-500/40 bg-gold-100/40 hover:bg-gold-100 text-left transition group">
+                                <div class="text-xs font-bold text-gold-600">最新榜單</div>
+                                <div class="text-sm font-bold text-academic-900 mt-0.5 flex items-center justify-between">
+                                    115年國立金榜 <i data-lucide="arrow-up-right" class="w-4 h-4 text-gold-600 group-hover:translate-x-0.5 transition"></i>
+                                </div>
+                            </button>
+                            <button onclick="openAdmissionModal('114')" class="p-3.5 rounded-xl border border-slate-200 hover:border-academic-900 hover:bg-academic-50 text-left transition group">
+                                <div class="text-xs text-slate-400">年度榜單</div>
+                                <div class="text-sm font-bold text-academic-900 mt-0.5 flex items-center justify-between">
+                                    114年國立金榜 <i data-lucide="file-check" class="w-4 h-4 text-slate-400 group-hover:text-academic-900"></i>
+                                </div>
+                            </button>
+                            <button onclick="openAdmissionModal('113')" class="p-3.5 rounded-xl border border-slate-200 hover:border-academic-900 hover:bg-academic-50 text-left transition group">
+                                <div class="text-xs text-tech-600 font-semibold">錄取率 71.84%</div>
+                                <div class="text-sm font-bold text-academic-900 mt-0.5 flex items-center justify-between">
+                                    113年國立金榜 <i data-lucide="file-check" class="w-4 h-4 text-slate-400 group-hover:text-academic-900"></i>
+                                </div>
+                            </button>
+                            <button onclick="openAdmissionModal('112')" class="p-3.5 rounded-xl border border-slate-200 hover:border-academic-900 hover:bg-academic-50 text-left transition group">
+                                <div class="text-xs text-slate-400">年度海報</div>
+                                <div class="text-sm font-bold text-academic-900 mt-0.5 flex items-center justify-between">
+                                    112年國立金榜 <i data-lucide="file-check" class="w-4 h-4 text-slate-400 group-hover:text-academic-900"></i>
+                                </div>
+                            </button>
+                            <button onclick="openAdmissionModal('111')" class="p-3.5 rounded-xl border border-slate-200 hover:border-academic-900 hover:bg-academic-50 text-left transition group">
+                                <div class="text-xs text-slate-400">年度海報</div>
+                                <div class="text-sm font-bold text-academic-900 mt-0.5 flex items-center justify-between">
+                                    111年國立金榜 <i data-lucide="file-check" class="w-4 h-4 text-slate-400 group-hover:text-academic-900"></i>
+                                </div>
+                            </button>
+                            <button onclick="openAdmissionModal('110')" class="p-3.5 rounded-xl border border-slate-200 hover:border-academic-900 hover:bg-academic-50 text-left transition group">
+                                <div class="text-xs text-slate-400">年度海報</div>
+                                <div class="text-sm font-bold text-academic-900 mt-0.5 flex items-center justify-between">
+                                    110年國立金榜 <i data-lucide="file-check" class="w-4 h-4 text-slate-400 group-hover:text-academic-900"></i>
+                                </div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 學習歷程與簡報資源 -->
+                    <div class="mt-6 pt-5 border-t border-slate-200">
+                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">升學與典範交流資源</div>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">技高學習歷程檔案呈現建議</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">AI技職投高新未來簡報</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">投高技職亮點Podcast</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第四區塊：AI新興科技教育與重點專案計畫 (Emerging Tech & Special Projects) -->
+        <section id="emerging-tech" class="py-16 sm:py-24 bg-academic-950 text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-academic-grid opacity-60 pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                    <div>
+                        <span class="text-xs font-bold tracking-widest uppercase text-tech-400">INNOVATION & RESEARCH CENTER</span>
+                        <h2 class="text-2xl sm:text-4xl font-serif font-bold text-white mt-1">新興科技教育與重點專案計畫</h2>
+                        <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+                            本校擔任「新興科技教育聯盟中心學校」暨「中投區遠距示範服務計畫」核心基地，結合 FabLab 自造實驗室與適性學習社區發展計畫（均質化），輻射帶動區域國高中職科技教育。
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-full bg-tech-500/20 border border-tech-500/30 text-tech-300 text-xs font-semibold">中投區遠距示範中心</span>
+                        <span class="px-3 py-1.5 rounded-full bg-gold-500/20 border border-gold-500/30 text-gold-300 text-xs font-semibold">FabLab 自造實驗室</span>
+                    </div>
+                </div>
+
+                <!-- 專案計畫四大支柱 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition">
+                        <div class="w-11 h-11 rounded-xl bg-tech-500/20 text-tech-400 flex items-center justify-center mb-4">
+                            <i data-lucide="radio" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">新興科技遠距示範服務</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            建置無人智慧商店、VR720 沉浸式場域，辦理生成式 AI、NotebookLM、LINE Bot、Python 爬蟲與微型無人機推廣研習。
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4">
+                            <i data-lucide="wrench" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">FabLab 自造實驗室計畫</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            受邀參與勞動部創客嘉年華展，提供雷射切割、3D 列印、AI 協作型機器手臂與物聯網創客實作空間。
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center mb-4">
+                            <i data-lucide="network" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">適性學習社區發展計畫</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            整合 106–115 學年均質化資源，辦理學術及技職探索營，協助社區國中師生體驗技職專業與 AI 實作。
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition">
+                        <div class="w-11 h-11 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center mb-4">
+                            <i data-lucide="handshake" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="font-bold text-lg text-white">產學攜手與青年領航</h3>
+                        <p class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            推動智慧機電整合、半導體封測與智慧製造物流運籌產學專班，並輔導青年生涯領航計畫（就業儲蓄帳戶）。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 新興科技培力研習與國際交流近期成果 (113–114年精選) -->
+                <div class="bg-academic-900/90 border border-white/15 rounded-2xl p-6 sm:p-8">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
+                        <div>
+                            <h3 class="font-serif font-bold text-xl text-white flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-tech-400"></i> 新興科技培力研習暨國際交流精選紀實
+                            </h3>
+                            <p class="text-xs text-slate-400 mt-1">涵蓋 107 至 114 年度新興科技教育推廣與 AI 課程實作</p>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="filterTechYear('114')" class="tech-year-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-tech-600 text-white">114年成果</button>
+                            <button onclick="filterTechYear('113')" class="tech-year-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20">113年成果</button>
+                            <button onclick="filterTechYear('archive')" class="tech-year-btn px-3 py-1 rounded-lg text-xs font-semibold bg-white/10 text-slate-300 hover:bg-white/20">107–112歷年資料庫</button>
+                        </div>
+                    </div>
+
+                    <div id="tech-events-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-6">
+                        <!-- 由 JS 動態渲染研習清單 -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 第五區塊：行政公告、職安衛與規章表單 (Announcements, Safety & Documents) -->
+        <section id="announcements" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <span class="text-xs font-bold tracking-widest uppercase text-academic-700">BULLETIN & RESOURCES</span>
+                    <h2 class="text-2xl sm:text-4xl font-serif font-bold text-academic-900 mt-1">實習處公告、職安衛與規章資源</h2>
+                </div>
+                <!-- 分類標籤 -->
+                <div class="flex flex-wrap gap-2" id="doc-tabs">
+                    <button onclick="filterDocs('all')" class="doc-tab-btn active px-4 py-2 rounded-xl text-xs font-semibold bg-academic-900 text-white transition">全部資訊</button>
+                    <button onclick="filterDocs('industry')" class="doc-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">就業與產學動態</button>
+                    <button onclick="filterDocs('safety')" class="doc-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">校園職業安全衛生</button>
+                    <button onclick="filterDocs('forms')" class="doc-tab-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 transition">規章表單與檢定</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="divide-y divide-slate-100" id="doc-list">
+                    <!-- 由 JS 動態填充公告與文件 -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁尾與處室聯絡資訊 (Academic Footer) -->
+    <footer class="bg-academic-950 text-slate-300 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+                <!-- 處室聯絡資訊 -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 text-white flex items-center justify-center font-serif font-bold text-lg">
+                            投高
+                        </div>
+                        <div>
+                            <div class="text-white font-serif font-bold text-lg">國立南投高級中學 實習處</div>
+                            <div class="text-xs text-slate-400">Office of Practical Training, NTSH</div>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                        調和各科實習教學資源分配，提供實習教學品質管理、職業安全衛生督導、技藝競賽培訓及產學就業輔導服務。
+                    </p>
+                    <ul class="space-y-2 text-xs sm:text-sm pt-2">
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                            <span>54064 南投縣南投市建國路 137 號</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                            <span>049-2231175 分機 601、602、603</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i data-lucide="printer" class="w-4 h-4 text-gold-500 shrink-0"></i>
+                            <span>傳真：049-2244938</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- 快速網站地圖 -->
+                <div class="lg:col-span-4 space-y-3">
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase">行政業務與專案索引</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs sm:text-sm text-slate-400">
+                        <a href="#about" class="hover:text-white transition">實習處簡介與沿革</a>
+                        <a href="#departments" class="hover:text-white transition">群科課程計畫書</a>
+                        <a href="#honors" class="hover:text-white transition">技藝競賽榮譽榜</a>
+                        <a href="#honors" class="hover:text-white transition">技職國立金榜</a>
+                        <a href="#emerging-tech" class="hover:text-white transition">新興科技遠距示範</a>
+                        <a href="#emerging-tech" class="hover:text-white transition">FabLab 自造實驗室</a>
+                        <a href="#announcements" class="hover:text-white transition">校園職業安全衛生</a>
+                        <a href="#announcements" class="hover:text-white transition">產學攜手合作計畫</a>
+                    </div>
+                </div>
+
+                <!-- 訪客統計與無障礙宣告 -->
+                <div class="lg:col-span-3 space-y-4">
+                    <h4 class="text-white font-bold text-sm tracking-wider uppercase">網站瀏覽統計</h4>
+                    <div class="bg-white/5 rounded-xl p-4 border border-white/10 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">線上即時人數</span>
+                            <span class="text-emerald-400 font-semibold">12 人</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">今日瀏覽人次</span>
+                            <span class="text-white font-medium">139 人</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-400">本月瀏覽人次</span>
+                            <span class="text-white font-medium">14,097 人</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-white/10">
+                            <span class="text-slate-400">累積總瀏覽人次</span>
+                            <span class="text-gold-400 font-bold">328,418+</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>© 版權所有. 國立南投高級中學實習處. 轉載請註明出處。</p>
+                <p>建議使用現代瀏覽器瀏覽以獲得最佳學術視覺與互動體驗</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 互動資訊視窗 (Custom Academic Modal — 取代 alert()) -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 transform transition-all">
+            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
+                <div>
+                    <span id="modalBadge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-academic-100 text-academic-900">資訊詳情</span>
+                    <h3 id="modalTitle" class="text-xl font-serif font-bold text-academic-900 mt-2">標題</h3>
+                </div>
+                <button onclick="closeModal('detailModal')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="py-5 text-sm text-slate-600 leading-relaxed space-y-3">
+                內容
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex justify-end gap-2">
+                <button onclick="closeModal('detailModal')" class="px-5 py-2 rounded-xl bg-academic-900 text-white text-xs font-semibold hover:bg-academic-800 transition">
+                    關閉視窗
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 完整網站選單索引 Modal (Full Sitemap Modal) -->
+    <div id="menuModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-8">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4 mb-6">
+                <div>
+                    <h3 class="text-xl font-serif font-bold text-academic-900">實習處完整網站架構索引</h3>
+                    <p class="text-xs text-slate-500 mt-0.5">涵蓋實習處所有行政業務、專案計畫、競賽金榜與簡報資源</p>
+                </div>
+                <button onclick="closeModal('menuModal')" class="p-2 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-sm max-h-[65vh] overflow-y-auto pr-2">
+                <div class="space-y-2">
+                    <div class="font-bold text-academic-900 border-b border-academic-100 pb-1.5">一、處室與群科資訊</div>
+                    <ul class="space-y-1.5 text-slate-600 text-xs">
+                        <li><a href="#about" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 實習處簡介與組織成員</a></li>
+                        <li><a href="#departments" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 技職科簡介影片與課程計畫書</a></li>
+                        <li><a href="#about" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 投高技職 3D 導覽</a></li>
+                        <li><a href="#announcements" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 實習處行事曆與校內規章表單</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="font-bold text-gold-600 border-b border-gold-100 pb-1.5">二、榮譽金榜與升學</div>
+                    <ul class="space-y-1.5 text-slate-600 text-xs">
+                        <li><a href="#honors" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 技藝競賽榮譽榜 (103–114學年)</a></li>
+                        <li><a href="#honors" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 對外競賽榮譽榜 (105–114學年)</a></li>
+                        <li><a href="#honors" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 技職國立金榜 (107–115年)</a></li>
+                        <li><a href="#honors" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 技高學習歷程檔案呈現建議</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="font-bold text-tech-600 border-b border-sky-100 pb-1.5">三、新興科技與專案計畫</div>
+                    <ul class="space-y-1.5 text-slate-600 text-xs">
+                        <li><a href="#emerging-tech" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 新興科技教育聯盟中心學校</a></li>
+                        <li><a href="#emerging-tech" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 新興科技教育遠距示範服務計畫</a></li>
+                        <li><a href="#emerging-tech" onclick="closeModal('menuModal')" class="hover:text-tech-600">• FabLab 自造實驗室計畫</a></li>
+                        <li><a href="#emerging-tech" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 適性學習社區發展計畫 (均質化)</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2">
+                    <div class="font-bold text-emerald-700 border-b border-emerald-100 pb-1.5">四、產學就業與職安衛</div>
+                    <ul class="space-y-1.5 text-slate-600 text-xs">
+                        <li><a href="#announcements" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 校園職業安全衛生業務管理</a></li>
+                        <li><a href="#announcements" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 產學攜手合作計畫 (機電/半導體/物流)</a></li>
+                        <li><a href="#announcements" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 青年生涯領航計畫 (就業儲蓄帳戶)</a></li>
+                        <li><a href="#announcements" onclick="closeModal('menuModal')" class="hover:text-tech-600">• 就業訊息職場動態與商教學會檢定</a></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-2 sm:col-span-2">
+                    <div class="font-bold text-slate-800 border-b border-slate-200 pb-1.5">五、研習與輔導簡報專區</div>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs">AI技職投高新未來簡報</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs">技職典範學習交流分享簡報</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs">技職扎根交流活動簡報</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs">均質化專業諮詢簡報</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs">新進教師座談會簡報</span>
+                        <span class="px-2.5 py-1 rounded bg-slate-100 text-slate-700 text-xs">新生始業與親師座談會簡報</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 行政登入模擬視窗 -->
+    <div id="loginModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="font-serif font-bold text-lg text-academic-900">實習處行政管理登入</h3>
+                <button onclick="closeModal('loginModal')" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">教職員帳號</label>
+                    <input type="text" required placeholder="請輸入校務系統帳號" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-academic-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">密碼</label>
+                    <input type="password" required placeholder="••••••••" class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-academic-900">
+                </div>
+                <div id="loginFeedback" class="text-xs text-tech-600 hidden"></div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-academic-900 text-white text-sm font-semibold hover:bg-academic-800 transition">
+                    登入系統
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3D 導覽預覽視窗 -->
+    <div id="tourModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="glasses" class="w-5 h-5 text-tech-600"></i>
+                    <h3 class="font-serif font-bold text-lg text-academic-900">投高技職 720° VR 實習場域導覽</h3>
+                </div>
+                <button onclick="closeModal('tourModal')" class="text-slate-400 hover:text-slate-700"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="rounded-xl bg-academic-900 text-white p-6 text-center space-y-3 relative overflow-hidden">
+                <div class="absolute inset-0 bg-academic-grid opacity-50"></div>
+                <div class="w-12 h-12 rounded-full bg-tech-500/20 text-tech-400 flex items-center justify-center mx-auto relative z-10">
+                    <i data-lucide="compass" class="w-6 h-6 animate-spin" style="animation-duration: 12s;"></i>
+                </div>
+                <h4 class="font-bold text-base relative z-10">沉浸式數位實習工場與無人智慧商店體驗</h4>
+                <p class="text-xs text-slate-300 max-w-md mx-auto relative z-10 leading-relaxed">
+                    由本校新興科技教育中心師生共同建置之 VR720 全景導覽系統，線上即可走訪電機、電子、機械製圖、建築、美工、電商無人智慧商店與應英情境教室。
+                </p>
+                <div class="pt-2 relative z-10 flex justify-center gap-2">
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-xs">無人智慧商店場域</span>
+                    <span class="px-3 py-1 rounded-full bg-white/10 text-xs">FabLab 自造實驗室</span>
+                </div>
+            </div>
+            <div class="mt-5 flex justify-end">
+                <button onclick="closeModal('tourModal')" class="px-5 py-2 rounded-xl bg-academic-900 text-white text-xs font-semibold hover:bg-academic-800">關閉導覽簡介</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 初始化 Lucide 圖示
+        lucide.createIcons();
+
+        // 1. 榮譽跑馬燈資料與控制
+        const tickerMessages = [
+            "✨ 114學年全國技藝競賽大放異彩！南投高中勇奪 1 座金手獎、7 座優勝獎！",
+            "🎓 投高技職讚！113年南投高中職業類科錄取國立大專院校比率高達 71.84%！",
+            "🏆 賀！本校榮獲教育部「校園職業安全衛生業務管理實地諮詢輔導」績優學校！",
+            "🤖 AI技職・投高領航：115學年應用英語科申請「AI跨域英日語實驗班」！"
+        ];
+        let currentTicker = 0;
+
+        function updateTicker() {
+            const el = document.getElementById('ticker-text');
+            el.style.opacity = 0;
+            setTimeout(() => {
+                el.textContent = tickerMessages[currentTicker];
+                el.style.opacity = 1;
+            }, 200);
+        }
+
+        function nextTicker() {
+            currentTicker = (currentTicker + 1) % tickerMessages.length;
+            updateTicker();
+        }
+
+        function prevTicker() {
+            currentTicker = (currentTicker - 1 + tickerMessages.length) % tickerMessages.length;
+            updateTicker();
+        }
+
+        setInterval(nextTicker, 6000);
+
+        // 2. 職業類科篩選器
+        function filterDepts(category) {
+            const cards = document.querySelectorAll('.dept-card');
+            const buttons = document.querySelectorAll('.dept-filter-btn');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-academic-900', 'text-white');
+                btn.classList.add('bg-slate-100', 'text-slate-600');
+            });
+            event.target.classList.remove('bg-slate-100', 'text-slate-600');
+            event.target.classList.add('bg-academic-900', 'text-white');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.dataset.category === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // 3. 新興科技研習活動資料與年份切換
+        const techEvents = {
+            '114': [
+                { date: '114/05/29 - 06/12', title: '電商直播實戰課，今天你就是主播！', tag: '智慧商務' },
+                { date: '114/05/19 - 05/26', title: 'NotebookLM 入門與學術研究應用研習', tag: '生成式AI' },
+                { date: '114/05/05 - 05/12', title: 'Canva AI 視覺設計入門及實務應用', tag: 'AI設計' },
+                { date: '114/03/27 - 04/10', title: 'VR720 校園導覽實作暨學習歷程檢定認證', tag: 'XR沉浸式' },
+                { date: '114/03/10 - 03/17', title: 'LINE Bot 智慧客服機器人入門與應用', tag: '程式實作' },
+                { date: '114/02/19', title: 'AI 助攻國際交流！南投高中 × 日本仙台第一高中學生深度對談', tag: '國際交流' }
+            ],
+            '113': [
+                { date: '113/11/12 - 11/19', title: '微型無人機操作與智慧空拍應用研習', tag: '無人機' },
+                { date: '113/11/08 - 11/15', title: '生成式 AI 入門與跨科專題應用', tag: '生成式AI' },
+                { date: '113/10/18 - 10/25', title: '生成式 AI 應用與元宇宙虛擬場域初探', tag: '元宇宙' },
+                { date: '113/09/20', title: 'VR 校園藝廊實作與數位策展體驗', tag: 'VR實作' },
+                { date: '113/05/23', title: '無人智慧商店電子貨價標籤物聯網應用', tag: '智慧零售' },
+                { date: '113/02/26 - 03/04', title: '日本櫻花科技計畫專題交流暨 AI 應用工作坊', tag: '國際交流' }
+            ],
+            'archive': [
+                { date: '112 年度精選', title: 'AI 協作型機器手臂操作與影像辨識物聯網實作', tag: '智慧製造' },
+                { date: '111 年度精選', title: '中寮、中興、芬園、南投國中新興科技區域推廣巡迴', tag: '社區均質化' },
+                { date: '110 年度精選', title: '舞動原夢無人機群飛表演暨虛擬攝影棚直播教學', tag: '跨領域應用' },
+                { date: '109 年度精選', title: 'Python 大數據商務爬蟲與智慧變價標籤系統建置', tag: '大數據' },
+                { date: '108 年度精選', title: 'Python 人臉辨識程式設計與無人化服務商店體驗', tag: 'AI視覺' },
+                { date: '107 年度精選', title: '全國 Brain GO 智能車挑戰賽暨智慧城市物聯網研習', tag: '創客競賽' }
+            ]
+        };
+
+        function filterTechYear(year) {
+            const buttons = document.querySelectorAll('.tech-year-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-tech-600', 'text-white');
+                btn.classList.add('bg-white/10', 'text-slate-300');
+            });
+            if (event && event.target) {
+                event.target.classList.remove('bg-white/10', 'text-slate-300');
+                event.target.classList.add('bg-tech-600', 'text-white');
+            }
+
+            const container = document.getElementById('tech-events-list');
+            container.innerHTML = techEvents[year].map(item => `
+                <div class="p-4 rounded-xl bg-white/5 border border-white/10 hover:border-tech-500/50 transition flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-2">
+                            <span class="text-tech-400 font-medium">${item.date}</span>
+                            <span class="px-2 py-0.5 rounded bg-white/10 text-slate-200 text-[11px]">${item.tag}</span>
+                        </div>
+                        <h4 class="text-sm font-semibold text-white leading-snug">${item.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+        }
+        // 預設載入 114 年研習成果
+        filterTechYear('114');
+
+        // 4. 公告、職安衛與規章文件列表
+        const documentsData = [
+            {
+                category: 'industry',
+                badge: '產學與就業',
+                badgeColor: 'bg-indigo-100 text-indigo-800',
+                date: '114 學年度',
+                title: '臺鐵公司從業人員司機員甄試簡章暨南崗工業區台灣銅箔公司應屆畢業生徵才資訊',
+                desc: '提供應屆畢業生直接銜接優質在地與國營企業之就業機會，歡迎洽詢實習處就業輔導組。'
+            },
+            {
+                category: 'industry',
+                badge: '產學專班',
+                badgeColor: 'bg-sky-100 text-sky-800',
+                date: '產學攜手計畫',
+                title: '智慧機電整合應用專班、半導體封測專班暨智慧製造物流運籌專班招生與錄取資源',
+                desc: '結合科技大學與指標性產業，達成升學與就業雙軌並進之務實致用目標。'
+            },
+            {
+                category: 'safety',
+                badge: '職業安全衛生',
+                badgeColor: 'bg-emerald-100 text-emerald-800',
+                date: '教育部績優認證',
+                title: '校園職業安全衛生管理制度自評表、機械群職安衛訪查項目與實地諮詢輔導改善成果',
+                desc: '本校榮獲教育部「校園職業安全衛生業務管理實地諮詢輔導」績優學校，嚴格落實40餘所工場安全管理。'
+            },
+            {
+                category: 'forms',
+                badge: '檢定與測驗',
+                badgeColor: 'bg-amber-100 text-amber-800',
+                date: '商教學會檢定',
+                title: '中華民國商業職業教育學會 C-EPT 英語能力測驗暨商業管理能力檢定歷屆考題資源',
+                desc: '協助商管群與外語群學生強化專業證照實力，充實學習歷程檔案多元表現。'
+            },
+            {
+                category: 'forms',
+                badge: '規章與表單',
+                badgeColor: 'bg-slate-200 text-slate-800',
+                date: '行政表單庫',
+                title: '實習處校內規章、實習工場管理辦法、青年生涯領航計畫（就業儲蓄帳戶）申請表單下載',
+                desc: '包含各科實習教學日誌、器材借用、校外參訪與就業儲蓄帳戶方案相關行政法規。'
+            }
+        ];
+
+        function filterDocs(category) {
+            const buttons = document.querySelectorAll('.doc-tab-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('bg-academic-900', 'text-white');
+                btn.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+            });
+            if (event && event.target && event.target.classList.contains('doc-tab-btn')) {
+                event.target.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600');
+                event.target.classList.add('bg-academic-900', 'text-white');
+            }
+
+            const filtered = category === 'all' 
+                ? documentsData 
+                : documentsData.filter(d => d.category === category);
+
+            const container = document.getElementById('doc-list');
+            container.innerHTML = filtered.map(doc => `
+                <div class="p-5 sm:p-6 hover:bg-slate-50 transition flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${doc.badgeColor}">${doc.badge}</span>
+                            <span class="text-xs text-slate-400 font-medium">${doc.date}</span>
+                        </div>
+                        <h4 class="text-base font-bold text-academic-900">${doc.title}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600">${doc.desc}</p>
+                    </div>
+                    <button onclick="openInfoModal('${doc.badge}', '${doc.title}', '${doc.desc}')" class="shrink-0 px-4 py-2 rounded-xl border border-slate-200 hover:border-academic-900 text-xs font-semibold text-academic-900 hover:bg-academic-900 hover:text-white transition self-start sm:self-center">
+                        檢視內容
+                    </button>
+                </div>
+            `).join('');
+        }
+        filterDocs('all');
+
+        // 5. Modal 控制函式
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showDeptDetail(title, content) {
+            document.getElementById('modalBadge').textContent = '七大職業類科・課程與特色';
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = `
+                <p>${content}</p>
+                <div class="p-3.5 rounded-xl bg-academic-50 border border-academic-100 text-xs text-academic-900 mt-3">
+                    <strong>實習資源支援：</strong>配備專屬專業實習工場與 AI 跨域教學設備，輔導學生考取乙丙級技術士證照及參與全國高級中等學校技藝競賽。
+                </div>
+            `;
+            openModal('detailModal');
+        }
+
+        function openAdmissionModal(year) {
+            document.getElementById('modalBadge').textContent = '四技二專升學榮譽榜';
+            document.getElementById('modalTitle').textContent = `國立南投高中 ${year} 年度技職升學國立大學金榜`;
+            document.getElementById('modalBody').innerHTML = `
+                <p>本校職業類科升學表現連年蟬聯南投縣第一！透過科技校院繁星計畫、技優甄審、甄選入學及登記分發，眾多學子錄取<strong>國立臺灣科技大學、國立臺北科技大學、國立雲林科技大學、國立高雄科技大學、國立臺中科技大學</strong>等頂尖國立學府。</p>
+                <div class="p-3.5 rounded-xl bg-gold-100/60 border border-gold-500/30 text-xs text-academic-900 mt-3">
+                    <strong>核心亮點：</strong>113年職業類科錄取國立大專院校比率高達 <strong>71.84%</strong>，展現「讀投高・選技職・好好讀・有前途」的卓越辦學成效。
+                </div>
+            `;
+            openModal('detailModal');
+        }
+
+        function openInfoModal(badge, title, desc) {
+            document.getElementById('modalBadge').textContent = badge;
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalBody').innerHTML = `
+                <p>${desc}</p>
+                <p class="text-xs text-slate-400 pt-2">如需索取紙本表單或進一步諮詢，請親洽實習處辦公室（分機 601、602、603）。</p>
+            `;
+            openModal('detailModal');
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('loginFeedback');
+            feedback.textContent = '正在連線至國立南投高中校務單一簽入認證伺服器...';
+            feedback.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
